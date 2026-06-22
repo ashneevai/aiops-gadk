@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aiops-gadk"
+version = "0.1.0"
+description = "Google ADK AIOps agent with LangGraph, Model Armor, and Vertex AI observability."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "google-adk",
+    "google-cloud-logging",
+    "google-cloud-modelarmor",
+    "google-genai",
+    "langgraph",
+    "opentelemetry-api",
+    "opentelemetry-exporter-gcp-trace",
+    "opentelemetry-instrumentation-google-genai",
+    "opentelemetry-sdk",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "ruff",
+]
+
+[project.scripts]
+aiops-gadk = "aiops_gadk.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
